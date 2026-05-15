@@ -1,0 +1,11 @@
+# SmartKettle-GitHub
+
+## Build artifacts (ignore)
+littlefs.bin
+*.bin
+
+## OS files
+.DS_Store
+
+## IDE
+.vscode/

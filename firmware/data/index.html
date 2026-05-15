@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Kettle Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>SmartKettle<span class="dot">.</span></h1>
+            <p class="subtitle">Yeni Nesil Su Isıtıcınız</p>
+        </header>
+
+        <!-- Dynamic Heating Display -->
+        <div class="display-section">
+            <div class="circle-container" id="heatRing">
+                <div class="water-fill" id="waterFill"></div>
+                <div class="temp-display">
+                    <span id="currentTemp">--</span><span class="celsius">°C</span>
+                </div>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="kettleState">Bağlanıyor...</span>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-section">
+            <div class="keep-warm-container">
+                <div class="keep-warm-text">
+                    <span class="kw-title">Sıcak Tutma Modu</span>
+                    <span class="kw-subtitle">Ulaşıldığında 10 dk boyunca</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="keepWarmSwitch">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('ai')">Yapay Zeka</button>
+                <button class="tab-btn" onclick="switchTab('manual')">Manuel</button>
+            </div>
+
+            <!-- AI Tab -->
+            <div id="aiTab" class="tab-content active">
+                <div class="input-group">
+                    <input type="text" id="userInput" placeholder="Ne demleyeceksiniz? (Örn: Yeşil Çay)">
+                    <button class="primary-btn ai-btn" onclick="askAI()" id="aiBtn">
+                        <span class="btn-text">Asistana Sor</span>
+                    </button>
+                </div>
+                <div id="aiResponse" class="response-text"></div>
+            </div>
+
+            <!-- Manual Tab -->
+            <div id="manualTab" class="tab-content">
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span>Hedef Sıcaklık</span>
+                        <span class="slider-value"><span id="manualTargetValue">85</span>°C</span>
+                    </div>
+                    <input type="range" id="tempSlider" min="40" max="100" value="85" step="1"
+                        oninput="updateSliderValue()">
+                </div>
+                <button class="primary-btn" onclick="sendManualTarget()">
+                    <span class="btn-text">Isıtmayı Başlat</span>
+                </button>
+            </div>
+
+            <!-- AI Heat Button (Hidden by default) -->
+            <button id="heatBtn" class="primary-btn action-btn" style="display: none;" onclick="sendAITargetToESP()">
+                <span class="btn-text">Hedef: <span id="targetValue"></span>°C - Isıtmayı Başlat</span>
+            </button>
+
+            <!-- Stop Heating Button (Hidden by default) -->
+            <button id="stopBtn" class="primary-btn action-btn" style="display: none; margin-top: 15px;" onclick="stopHeating()">
+                <span class="btn-text">Isıtmayı Durdur</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
